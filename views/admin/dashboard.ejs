@@ -1,0 +1,74 @@
+<%- include('../partials/header') %>
+<div class="max-w-7xl mx-auto py-12 px-4">
+  <h1 class="text-3xl font-bold text-brand-800 mb-2">Dashboard Admin</h1>
+  <p class="text-gray-600 mb-8">Selamat datang, <strong><%= user.username %></strong> (Role: <%= user.role %>)</p>
+
+  <% if (user.role === 'superadmin') { %>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+      <a href="/admin/users" class="p-6 bg-white rounded-xl shadow hover:shadow-md">
+        <i class="fas fa-users-cog text-3xl text-brand-600 mb-3"></i>
+        <h3 class="font-semibold">Kelola User</h3>
+      </a>
+      <a href="/admin/dosen" class="p-6 bg-white rounded-xl shadow hover:shadow-md">
+        <i class="fas fa-user-tie text-3xl text-brand-600 mb-3"></i>
+        <h3 class="font-semibold">Kelola Dosen</h3>
+      </a>
+      <a href="/admin/berita" class="p-6 bg-white rounded-xl shadow hover:shadow-md">
+        <i class="fas fa-newspaper text-3xl text-brand-600 mb-3"></i>
+        <h3 class="font-semibold">Berita</h3>
+      </a>
+      <a href="/admin/pengumuman" class="p-6 bg-white rounded-xl shadow hover:shadow-md">
+        <i class="fas fa-bullhorn text-3xl text-brand-600 mb-3"></i>
+        <h3 class="font-semibold">Pengumuman</h3>
+      </a>
+      <a href="/admin/kurikulum" class="p-6 bg-white rounded-xl shadow hover:shadow-md">
+        <i class="fas fa-book text-3xl text-brand-600 mb-3"></i>
+        <h3 class="font-semibold">Kurikulum</h3>
+      </a>
+      <a href="/admin/kalender" class="p-6 bg-white rounded-xl shadow hover:shadow-md">
+        <i class="fas fa-calendar-alt text-3xl text-brand-600 mb-3"></i>
+        <h3 class="font-semibold">Kalender</h3>
+      </a>
+      <a href="/admin/profil" class="p-6 bg-white rounded-xl shadow hover:shadow-md">
+        <i class="fas fa-cogs text-3xl text-brand-600 mb-3"></i>
+        <h3 class="font-semibold">Profil Prodi</h3>
+      </a>
+      <a href="/admin/fasilitas" class="p-6 bg-white rounded-xl shadow hover:shadow-md">
+        <i class="fas fa-flask text-3xl text-brand-600 mb-3"></i>
+        <h3 class="font-semibold">Fasilitas</h3>
+      </a>
+      <a href="/admin/penelitian" class="p-6 bg-white rounded-xl shadow hover:shadow-md transition">
+  <i class="fas fa-flask text-3xl text-brand-600 mb-3"></i>
+  <h3 class="font-semibold">Penelitian</h3>
+  <p class="text-sm text-gray-500">Kelola riset & pengabdian</p>
+</a>
+<a href="/admin/mitra" class="p-6 bg-white rounded-xl shadow hover:shadow-md transition">
+  <i class="fas fa-handshake text-3xl text-brand-600 mb-3"></i>
+  <h3 class="font-semibold">Mitra Industri</h3>
+  <p class="text-sm text-gray-500">Kelola logo mitra</p>
+</a>
+    </div>
+  <% } else { %>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <a href="/admin/dosen" class="p-6 bg-white rounded-xl shadow hover:shadow-md">
+        <i class="fas fa-user-edit text-3xl text-brand-600 mb-3"></i>
+        <h3 class="font-semibold">Edit Profil Saya</h3>
+        <p class="text-sm text-gray-500">Perbarui data diri, jurnal, akademik, dan penelitian</p>
+      </a>
+      <a href="/admin/logout" class="p-6 bg-red-50 rounded-xl shadow hover:shadow-md">
+        <i class="fas fa-sign-out-alt text-3xl text-red-600 mb-3"></i>
+        <h3 class="font-semibold">Logout</h3>
+      </a>
+    </div>
+  <% } %>
+</div>
+<script>
+  // Cek query toast
+  const urlParams = new URLSearchParams(window.location.search);
+  if (urlParams.get('toast') === 'success') {
+    showToast('Data berhasil disimpan!', 'success');
+  } else if (urlParams.get('toast') === 'deleted') {
+    showToast('Data berhasil dihapus!', 'error');
+  }
+</script>
+<%- include('../partials/footer') %>

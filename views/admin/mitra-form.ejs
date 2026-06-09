@@ -1,0 +1,42 @@
+<%- include('../partials/header') %>
+<div class="max-w-2xl mx-auto py-12 px-4">
+  <a href="/admin/mitra" class="text-sm text-brand-600 hover:underline mb-4 inline-block">
+    <i class="fas fa-arrow-left mr-1"></i> Kembali
+  </a>
+  <h1 class="text-3xl font-bold text-brand-800 mb-6"><%= title %></h1>
+
+  <form action="<%= action %>" method="POST" enctype="multipart/form-data" class="bg-white p-8 rounded-2xl shadow">
+    <div class="mb-4">
+      <label class="block text-gray-700 font-medium mb-1">Nama Mitra / Perusahaan</label>
+      <input type="text" name="nama" value="<%= mitra ? mitra.nama : '' %>" required class="w-full border rounded-lg px-4 py-2">
+    </div>
+    <div class="mb-4">
+      <label class="block text-gray-700 font-medium mb-1">Deskripsi (opsional)</label>
+      <input type="text" name="deskripsi" value="<%= mitra ? mitra.deskripsi : '' %>" class="w-full border rounded-lg px-4 py-2" placeholder="Contoh: Perusahaan Listrik Negara">
+    </div>
+    <div class="mb-6">
+      <label class="block text-gray-700 font-medium mb-1">Logo</label>
+      <div class="flex flex-col space-y-2">
+        <div>
+          <label class="text-sm text-gray-600">Upload dari komputer:</label>
+          <input type="file" name="logo_file" accept="image/*" class="w-full border rounded-lg px-4 py-2">
+        </div>
+        <div>
+          <label class="text-sm text-gray-600">Atau masukkan URL:</label>
+          <input type="url" name="logo" value="<%= mitra ? mitra.logo : '' %>" class="w-full border rounded-lg px-4 py-2" placeholder="https://...">
+        </div>
+        <% if (mitra && mitra.logo) { %>
+        <div class="mt-2">
+          <p class="text-sm text-gray-500 mb-1">Logo saat ini:</p>
+          <img src="<%= mitra.logo %>" alt="Preview" class="h-16 object-contain rounded border">
+        </div>
+        <% } %>
+      </div>
+    </div>
+    <button type="submit" class="bg-brand-600 text-white px-6 py-2 rounded-lg hover:bg-brand-700">
+      <i class="fas fa-save mr-2"></i> Simpan
+    </button>
+    <a href="/admin/mitra" class="ml-3 text-gray-600 hover:underline">Batal</a>
+  </form>
+</div>
+<%- include('../partials/footer') %>

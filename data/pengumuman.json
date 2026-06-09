@@ -1,0 +1,41 @@
+[
+  {
+    "id": 1,
+    "judul": "Pendaftaran Magang Semester Ganjil 2025/2026",
+    "tanggal": "10 Juni 2025",
+    "kategori": "akademik",
+    "jenis": "tautan",
+    "url": "https://bit.ly/magang-polimdo"
+  },
+  {
+    "id": 2,
+    "judul": "Video Profil Prodi",
+    "tanggal": "01 Juni 2025",
+    "kategori": "kegiatan",
+    "jenis": "video",
+    "url": "https://www.youtube.com/watch?v=VIDEO_ID"
+  },
+  {
+    "id": 3,
+    "judul": "Pemenang Electrical Competition 2025",
+    "tanggal": "01 Juni 2025",
+    "kategori": "prestasi",
+    "jenis": "gambar",
+    "url": "/images/prestasi-competition.jpg"
+  },
+  {
+    "id": 4,
+    "judul": "Perubahan Jadwal Kuliah Pengganti",
+    "tanggal": "05 Juni 2025",
+    "kategori": "akademik",
+    "jenis": "teks"
+  },
+  {
+    "id": 5,
+    "judul": "ksksk",
+    "tanggal": "123001",
+    "kategori": "akademik",
+    "jenis": "tautan",
+    "url": "https://youtu.be/QpCWDBgD7_I?si=zdXezg9L_R1pE3qE"
+  }
+]

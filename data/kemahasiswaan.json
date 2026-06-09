@@ -1,0 +1,12 @@
+{
+  "himpunan": {
+    "nama": "Himpunan Mahasiswa Teknik Listrik (HMTL)",
+    "deskripsi": "HMTL adalah organisasi kemahasiswaan yang mewadahi kegiatan akademik, minat bakat, dan pengembangan softskill mahasiswa D3 Teknik Listrik.",
+    "kegiatan": ["Dies Natalis", "Electrical Competition", "Seminar Nasional", "Bakti Sosial"]
+  },
+  "prestasi": [
+    { "nama": "Juara 2 LKTI Nasional", "tahun": 2025, "peserta": "Tim IoT Polimdo" },
+    { "nama": "Best Project Electrical Expo", "tahun": 2024, "peserta": "Kelompok 4 Semester 5" },
+    { "nama": "Juara Harapan 1 Kompetisi PLC", "tahun": 2023, "peserta": "Rizal & Maria" }
+  ]
+}

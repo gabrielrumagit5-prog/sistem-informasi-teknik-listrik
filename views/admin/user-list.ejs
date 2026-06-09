@@ -1,0 +1,43 @@
+<%- include('../partials/header') %>
+<div class="max-w-7xl mx-auto py-12 px-4">
+  <div class="mb-4">
+    <a href="/admin/dashboard" class="text-sm text-brand-600 hover:underline">
+      <i class="fas fa-arrow-left mr-1"></i> Kembali ke Dashboard
+    </a>
+  </div>
+  <div class="flex justify-between items-center mb-6">
+    <h1 class="text-3xl font-bold text-brand-800">Kelola User</h1>
+    <a href="/admin/users/tambah" class="bg-brand-600 text-white px-4 py-2 rounded-lg">+ Tambah User</a>
+  </div>
+  <div class="bg-white rounded-xl shadow overflow-x-auto">
+    <table class="min-w-full">
+      <thead class="bg-gray-50">
+        <tr><th class="py-3 px-4">Username</th><th class="py-3 px-4">Role</th><th class="py-3 px-4">Dosen</th><th class="py-3 px-4">Aksi</th></tr>
+      </thead>
+      <tbody>
+        <% users.forEach(u => { %>
+        <tr class="border-t">
+          <td class="py-3 px-4"><%= u.username %></td>
+          <td class="py-3 px-4"><span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full"><%= u.role %></span></td>
+          <td class="py-3 px-4"><%= u.dosen_id ? (dosen.find(d => d.id === u.dosen_id)?.nama || 'Tidak Ditemukan') : '-' %></td>
+          <td class="py-3 px-4">
+            <form action="/admin/users/<%= u.id %>?_method=DELETE" method="POST" onsubmit="return confirm('Hapus user ini?')">
+              <button class="text-red-600 hover:underline">Hapus</button>
+            </form>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const toastMsg = params.get('toast');
+  if (toastMsg) {
+    showToast(decodeURIComponent(toastMsg), 'success');
+    // Bersihkan URL agar tidak muncul lagi saat refresh
+    window.history.replaceState({}, document.title, window.location.pathname);
+  }
+</script>
+<%- include('../partials/footer') %>

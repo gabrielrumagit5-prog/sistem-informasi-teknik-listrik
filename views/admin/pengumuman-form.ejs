@@ -1,0 +1,49 @@
+<%- include('../partials/header') %>
+<div class="max-w-2xl mx-auto py-12 px-4">
+  <a href="/admin/pengumuman" class="text-sm text-brand-600 hover:underline mb-4 inline-block">
+    <i class="fas fa-arrow-left mr-1"></i> Kembali ke Pengumuman
+  </a>
+  <h1 class="text-3xl font-bold text-brand-800 mb-6"><%= title %></h1>
+  <form action="<%= action %>" method="POST" class="bg-white p-8 rounded-2xl shadow">
+    <div class="mb-4">
+      <label class="block text-gray-700 font-medium mb-1">Judul</label>
+      <input type="text" name="judul" value="<%= pengumuman ? pengumuman.judul : '' %>" required class="w-full border rounded-lg px-4 py-2">
+    </div>
+    <div class="mb-4">
+      <label class="block text-gray-700 font-medium mb-1">Tanggal</label>
+      <input type="text" name="tanggal" value="<%= pengumuman ? pengumuman.tanggal : '' %>" required class="w-full border rounded-lg px-4 py-2">
+    </div>
+    <div class="mb-4">
+      <label class="block text-gray-700 font-medium mb-1">Kategori</label>
+      <select name="kategori" class="w-full border rounded-lg px-4 py-2">
+        <option value="akademik" <%= pengumuman && pengumuman.kategori === 'akademik' ? 'selected' : '' %>>Akademik</option>
+        <option value="kegiatan" <%= pengumuman && pengumuman.kategori === 'kegiatan' ? 'selected' : '' %>>Kegiatan</option>
+        <option value="prestasi" <%= pengumuman && pengumuman.kategori === 'prestasi' ? 'selected' : '' %>>Prestasi</option>
+        <option value="lainnya" <%= pengumuman && pengumuman.kategori === 'lainnya' ? 'selected' : '' %>>Lainnya</option>
+      </select>
+    </div>
+    <div class="mb-4">
+      <label class="block text-gray-700 font-medium mb-1">Jenis Pengumuman</label>
+      <select name="jenis" id="jenis-select" class="w-full border rounded-lg px-4 py-2" onchange="toggleUrlField()">
+        <option value="teks" <%= pengumuman && pengumuman.jenis === 'teks' ? 'selected' : '' %>>Teks Biasa</option>
+        <option value="tautan" <%= pengumuman && pengumuman.jenis === 'tautan' ? 'selected' : '' %>>Tautan</option>
+        <option value="video" <%= pengumuman && pengumuman.jenis === 'video' ? 'selected' : '' %>>Video (YouTube Embed)</option>
+        <option value="gambar" <%= pengumuman && pengumuman.jenis === 'gambar' ? 'selected' : '' %>>Gambar</option>
+      </select>
+    </div>
+    <div class="mb-6" id="url-field">
+      <label class="block text-gray-700 font-medium mb-1">URL / Link (untuk Tautan, Video, atau Gambar)</label>
+      <input type="url" name="url" value="<%= pengumuman ? pengumuman.url : '' %>" class="w-full border rounded-lg px-4 py-2">
+    </div>
+    <button type="submit" class="bg-brand-600 text-white px-6 py-2 rounded-lg hover:bg-brand-700">Simpan</button>
+    <a href="/admin/pengumuman" class="ml-3 text-gray-600 hover:underline">Batal</a>
+  </form>
+</div>
+<script>
+function toggleUrlField() {
+  const jenis = document.getElementById('jenis-select').value;
+  document.getElementById('url-field').style.display = (jenis === 'teks') ? 'none' : 'block';
+}
+toggleUrlField();
+</script>
+<%- include('../partials/footer') %>

@@ -1,0 +1,336 @@
+<%- include('partials/header') %>
+
+<!-- Hero Section -->
+<section class="relative bg-gradient-to-r from-brand-900 via-brand-800 to-brand-700 text-white min-h-[80vh] flex items-center overflow-hidden">
+  <div class="absolute inset-0 bg-[url('/images/gedung-polimdo.png')] bg-cover bg-center opacity-40"></div>
+  <div class="relative max-w-7xl mx-auto px-4 py-24 w-full">
+    <div class="md:flex md:items-center gap-12">
+      <div class="md:w-3/5 animate-fadeInUp">
+        <p class="text-gold-400 font-semibold tracking-wider mb-2">POLITEKNIK NEGERI MANADO</p>
+        <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-6">
+          Program Studi <span class="text-gold-400">D3 Teknik Listrik</span><br />
+          <span class="text-white text-2xl md:text-3xl">Bidang Keahlian: </span>
+          <span id="typing-text" class="text-gold-400 text-2xl md:text-3xl font-bold"></span>
+          <span class="typing-cursor">&nbsp;</span>
+        </h1>
+        <p class="text-lg text-gray-200 mb-8 max-w-2xl">
+          Menghasilkan tenaga Ahli Madya yang kompeten di bidang instalasi listrik, sistem tenaga, elektronika daya, dan energi terbarukan dengan akreditasi BAN-PT.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="/tentang" class="bg-gold-500 text-brand-900 font-bold px-6 py-3 rounded-full hover:bg-gold-400 transition transform hover:scale-105 shadow-lg">
+            <i class="fas fa-info-circle mr-2"></i> Profil Prodi
+          </a>
+          <a href="/kurikulum" class="border-2 border-white text-white px-6 py-3 rounded-full hover:bg-white hover:text-brand-900 transition font-bold">
+            <i class="fas fa-book-open mr-2"></i> Kurikulum
+          </a>
+          <a href="/berita" class="border-2 border-white text-white px-6 py-3 rounded-full hover:bg-white hover:text-brand-900 transition font-bold">
+            <i class="fas fa-newspaper mr-2"></i> Berita
+          </a>
+        </div>
+      </div>
+      <div class="md:w-2/5 mt-12 md:mt-0 flex justify-center animate-fadeInUp">
+  <div class="relative w-full max-w-sm rounded-2xl overflow-hidden shadow-2xl border-2 border-white/20">
+    <div class="aspect-video">
+      <iframe 
+        src="https://www.youtube.com/embed/UJHOiWA6Cak&t=140s?autoplay=1&mute=1&loop=1&playlist=UJHOiWA6Cak&t=140s&rel=0&showinfo=0&controls=1"
+        title="Video Profil Politeknik Negeri Manado"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen
+        class="absolute inset-0 w-full h-full">
+      </iframe>
+    </div>
+    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-3">
+      <p class="text-white text-xs font-medium">Video Profil Polimdo</p>
+    </div>
+  </div>
+</div>
+    </div>
+  </div>
+</section>
+
+<!-- Statistik -->
+<section class="py-12 bg-white -mt-16 relative z-10">
+  <div class="max-w-5xl mx-auto px-4">
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+      <div class="bg-white rounded-xl shadow-lg p-6 text-center border border-gray-100 hover:shadow-xl transition animate-on-scroll">
+        <i class="fas fa-user-graduate text-3xl text-brand-600 mb-2"></i>
+        <p class="text-3xl font-extrabold text-brand-900 count-up" data-target="<%= (statistik && statistik.mahasiswa) ? statistik.mahasiswa : '150' %>" data-suffix="+">0</p>
+        <p class="text-sm text-gray-600">Mahasiswa</p>
+      </div>
+      <div class="bg-white rounded-xl shadow-lg p-6 text-center border border-gray-100 hover:shadow-xl transition animate-on-scroll">
+        <i class="fas fa-chalkboard-teacher text-3xl text-brand-600 mb-2"></i>
+        <p class="text-3xl font-extrabold text-brand-900 count-up" data-target="<%= (statistik && statistik.dosen) ? statistik.dosen : '6' %>" data-suffix="">0</p>
+        <p class="text-sm text-gray-600">Dosen</p>
+      </div>
+      <div class="bg-white rounded-xl shadow-lg p-6 text-center border border-gray-100 hover:shadow-xl transition animate-on-scroll">
+        <i class="fas fa-flask text-3xl text-brand-600 mb-2"></i>
+        <p class="text-3xl font-extrabold text-brand-900 count-up" data-target="<%= (statistik && statistik.laboratorium) ? statistik.laboratorium : '4' %>" data-suffix="">0</p>
+        <p class="text-sm text-gray-600">Laboratorium</p>
+      </div>
+      <div class="bg-white rounded-xl shadow-lg p-6 text-center border border-gray-100 hover:shadow-xl transition animate-on-scroll">
+        <i class="fas fa-award text-3xl text-gold-500 mb-2"></i>
+        <p class="text-3xl font-extrabold text-brand-900"><%= (statistik && statistik.akreditasi) ? statistik.akreditasi : 'B' %></p>
+        <p class="text-sm text-gray-600">Akreditasi</p>
+      </div>
+      <div class="bg-white rounded-xl shadow-lg p-6 text-center border border-gray-100 hover:shadow-xl transition animate-on-scroll">
+        <i class="fas fa-briefcase text-3xl text-green-600 mb-2"></i>
+        <p class="text-3xl font-extrabold text-brand-900 count-up" data-target="<%= (statistik && statistik.lulusan) ? statistik.lulusan : '500' %>" data-suffix="+">0</p>
+        <p class="text-sm text-gray-600">Lulusan</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Profil Singkat & Pengumuman -->
+<section class="py-16 bg-gray-50 relative overflow-hidden">
+  <!-- Background Pattern -->
+  <div class="absolute inset-0 opacity-5">
+    <div class="absolute top-0 left-0 w-96 h-96 bg-brand-600 rounded-full -translate-x-1/2 -translate-y-1/2"></div>
+    <div class="absolute bottom-0 right-0 w-72 h-72 bg-gold-400 rounded-full translate-x-1/2 translate-y-1/2"></div>
+  </div>
+  <div class="max-w-7xl mx-auto px-4 relative">
+    <div class="grid md:grid-cols-3 gap-8">
+      
+      <!-- Tentang Prodi - Desain Baru -->
+      <div class="md:col-span-2 bg-white rounded-2xl shadow-xl overflow-hidden animate-on-scroll">
+        <div class="flex flex-col md:flex-row">
+          <div class="md:w-2/5 bg-gradient-to-br from-brand-600 to-brand-800 p-8 flex items-center justify-center relative overflow-hidden">
+            <div class="absolute inset-0 bg-white/5 pattern-dots"></div>
+            <div class="text-center text-white relative z-10">
+              <i class="fas fa-bolt text-6xl mb-4 text-gold-400"></i>
+              <h3 class="text-2xl font-bold">D3 Teknik Listrik</h3>
+              <p class="text-blue-200">Sejak 2005</p>
+            </div>
+          </div>
+          <div class="md:w-3/5 p-8">
+            <span class="text-brand-600 font-semibold tracking-wider text-sm">TENTANG PRODI</span>
+            <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mt-2 mb-4">Mengapa Teknik Listrik Polimdo?</h2>
+            <p class="text-gray-600 mb-6">Berdiri sejak 2005, Prodi D3 Teknik Listrik telah meluluskan lebih dari 500 teknisi listrik handal yang tersebar di seluruh Indonesia.</p>
+            <ul class="space-y-3 text-gray-700">
+              <li class="flex items-start"><i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i> Kurikulum berbasis industri dan KKNI</li>
+              <li class="flex items-start"><i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i> Dosen profesional dengan sertifikasi</li>
+              <li class="flex items-start"><i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i> Fasilitas laboratorium lengkap</li>
+              <li class="flex items-start"><i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i> Program magang di perusahaan terkemuka</li>
+            </ul>
+            <a href="/tentang" class="inline-flex items-center mt-6 bg-brand-600 text-white px-5 py-2.5 rounded-full hover:bg-brand-700 transition font-medium">
+              Selengkapnya <i class="fas fa-arrow-right ml-2"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pengumuman - Desain Baru -->
+      <div class="bg-white rounded-2xl shadow-xl p-6 animate-on-scroll border-t-4 border-gold-400">
+        <h3 class="font-bold text-xl text-gray-900 mb-4 flex items-center">
+          <i class="fas fa-bullhorn text-gold-500 mr-2"></i> Pengumuman
+        </h3>
+        <% if (typeof pengumuman !== 'undefined' && pengumuman.length > 0) { %>
+          <ul class="space-y-4" id="pengumuman-list">
+            <% pengumuman.forEach(function(p) { %>
+            <li class="flex items-start gap-3 p-3 rounded-lg hover:bg-gray-50 transition cursor-pointer border border-transparent hover:border-gray-200">
+              <span class="text-2xl mt-1">
+                <% if (p.jenis === 'video') { %><i class="fas fa-play-circle text-red-500"></i>
+                <% } else if (p.jenis === 'gambar') { %><i class="fas fa-image text-purple-500"></i>
+                <% } else if (p.jenis === 'tautan') { %><i class="fas fa-link text-blue-500"></i>
+                <% } else { %><i class="fas fa-info-circle text-brand-600"></i><% } %>
+              </span>
+              <div class="flex-1">
+                <p class="text-xs text-gray-400"><%= p.tanggal %></p>
+                <% if (p.jenis === 'teks') { %>
+                  <p class="font-medium text-gray-800"><%= p.judul %></p>
+                <% } else { %>
+                  <button type="button" class="font-medium text-brand-600 hover:underline text-left pengumuman-btn"
+                          data-jenis="<%= p.jenis %>"
+                          data-url="<%= p.url %>"
+                          data-judul="<%= p.judul %>">
+                    <%= p.judul %>
+                  </button>
+                <% } %>
+              </div>
+            </li>
+            <% }); %>
+          </ul>
+        <% } else { %>
+          <p class="text-sm text-gray-500">Belum ada pengumuman terbaru.</p>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Kurikulum Preview -->
+<!-- Kurikulum Preview -->
+<section class="py-16 bg-white">
+  <div class="max-w-7xl mx-auto px-4">
+    <!-- Header -->
+    <div class="text-center mb-12">
+      <span class="text-brand-600 font-semibold tracking-wider bg-brand-50 px-4 py-1 rounded-full text-sm">AKADEMIK</span>
+      <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mt-3 mb-3">Kurikulum Semester</h2>
+      <p class="text-gray-500 max-w-xl mx-auto">Mata kuliah disusun berdasarkan kebutuhan industri dan perkembangan teknologi terkini.</p>
+    </div>
+
+    <!-- Grid Semester -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <% if (typeof kurikulum !== 'undefined' && kurikulum.length > 0) {
+        kurikulum.slice(0, 6).forEach(function(sem, index) { %>
+      <div class="relative bg-white border border-gray-200 rounded-2xl p-6 hover:shadow-xl transition-all duration-300 group animate-on-scroll overflow-hidden">
+        
+        <!-- Angka semester besar di belakang -->
+        <div class="absolute -bottom-6 -right-4 text-9xl font-extrabold text-gray-50 select-none pointer-events-none transition-colors duration-300 group-hover:text-brand-50">
+          <%= sem.semester %>
+        </div>
+
+        <!-- Konten depan -->
+        <div class="relative z-10 flex flex-col h-full">
+          <!-- Ikon & Nomor -->
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center space-x-3">
+              <span class="w-10 h-10 rounded-full bg-gradient-to-br from-brand-500 to-brand-700 text-white flex items-center justify-center font-bold shadow-md">
+                <%= sem.semester %>
+              </span>
+              <h3 class="font-bold text-lg text-gray-900">Semester <%= sem.semester %></h3>
+            </div>
+            <i class="fas fa-book-open text-gray-300 group-hover:text-brand-500 transition-colors text-xl"></i>
+          </div>
+
+          <!-- Daftar Mata Kuliah -->
+          <ul class="space-y-2.5 text-gray-700 text-sm flex-grow">
+            <% sem.matakuliah.slice(0, 4).forEach(function(mk) { %>
+            <li class="flex items-start">
+              <i class="fas fa-circle text-[6px] text-brand-500 mt-2 mr-2.5"></i>
+              <span><%= mk %></span>
+            </li>
+            <% }); %>
+            <% if (sem.matakuliah.length > 4) { %>
+            <li class="text-gray-400 text-xs italic mt-2 pl-5">+ <%= sem.matakuliah.length - 4 %> mata kuliah lainnya</li>
+            <% } %>
+          </ul>
+
+          <!-- Garis bawah animasi -->
+          <div class="mt-4 h-1 w-0 group-hover:w-full transition-all duration-500 bg-gradient-to-r from-brand-500 to-gold-400 rounded-full"></div>
+        </div>
+      </div>
+      <% }); } else { %>
+      <div class="col-span-full text-center py-10 text-gray-400">
+        <i class="fas fa-book text-4xl mb-3 block"></i>
+        Belum ada data kurikulum.
+      </div>
+      <% } %>
+    </div>
+
+    <!-- Tombol -->
+    <div class="text-center mt-10">
+      <a href="/kurikulum" class="inline-flex items-center bg-brand-600 text-white px-6 py-3 rounded-full hover:bg-brand-700 transition font-medium shadow-md">
+        <i class="fas fa-book-open mr-2"></i> Lihat Kurikulum Lengkap
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Fasilitas Preview -->
+<section class="py-16 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="text-center mb-12">
+      <span class="text-brand-600 font-semibold tracking-wider">FASILITAS</span>
+      <h2 class="text-3xl font-bold text-gray-900 mt-2">Laboratorium & Bengkel</h2>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <% if (typeof fasilitas !== 'undefined' && fasilitas.length > 0) {
+        fasilitas.forEach(function(f) { %>
+      <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition group animate-on-scroll tilt-card">
+        <img src="<%= f.gambar %>" alt="<%= f.nama %>" class="w-full h-48 object-cover group-hover:scale-105 transition duration-500" />
+        <div class="p-5">
+          <h3 class="font-bold text-lg mb-2"><%= f.nama %></h3>
+          <p class="text-gray-600 text-sm"><%= f.deskripsi %></p>
+        </div>
+      </div>
+      <% }); } %>
+    </div>
+  </div>
+</section>
+
+<!-- Berita Terbaru -->
+<section class="py-16 bg-white">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="flex justify-between items-center mb-10">
+      <div>
+        <span class="text-brand-600 font-semibold tracking-wider">INFORMASI</span>
+        <h2 class="text-3xl font-bold text-gray-900 mt-2">Berita Terbaru</h2>
+      </div>
+      <a href="/berita" class="text-brand-600 font-medium hover:underline">Semua Berita <i class="fas fa-arrow-right ml-1"></i></a>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8">
+      <% if (typeof berita !== 'undefined' && berita.length > 0) {
+        berita.forEach(function(b) { %>
+      <article class="bg-white border border-gray-200 rounded-xl overflow-hidden hover:shadow-lg transition flex flex-col animate-on-scroll">
+        <img src="<%= b.gambar %>" alt="<%= b.judul %>" class="w-full h-48 object-cover" />
+        <div class="p-6 flex flex-col flex-grow">
+          <p class="text-sm text-gray-500 mb-2"><i class="far fa-calendar-alt mr-1"></i> <%= b.tanggal %></p>
+          <h3 class="font-bold text-lg mb-2 flex-grow"><%= b.judul %></h3>
+          <p class="text-gray-600 text-sm mb-4"><%= b.ringkasan %></p>
+          <a href="/berita/<%= b.id %>" class="text-brand-600 font-medium text-sm hover:underline mt-auto">Baca Selengkapnya <i class="fas fa-arrow-right ml-1"></i></a>
+        </div>
+      </article>
+      <% }); } %>
+    </div>
+  </div>
+</section>
+
+<!-- Testimoni & Kerjasama -->
+<section class="py-16 bg-brand-900 text-white">
+  <div class="max-w-7xl mx-auto px-4">
+    <!-- Kerjasama -->
+    <div class="mb-16">
+      <h2 class="text-2xl font-bold text-center mb-10">Mitra Industri</h2>
+      <% if (typeof kerjasama !== 'undefined' && kerjasama.length > 0) { %>
+        <div class="flex flex-wrap justify-center gap-6">
+          <% kerjasama.forEach(k => { %>
+          <div class="bg-white rounded-xl p-5 w-40 flex flex-col items-center justify-center text-center hover:shadow-xl hover:-translate-y-1 transition duration-300 animate-on-scroll">
+            <img src="<%= k.logo %>" alt="<%= k.nama %>" class="h-12 w-auto object-contain mb-3 filter-none" />
+            <p class="text-xs text-gray-800 font-medium leading-tight"><%= k.nama %></p>
+            <% if (k.deskripsi) { %>
+            <p class="text-xs text-gray-500 mt-1"><%= k.deskripsi %></p>
+            <% } %>
+          </div>
+          <% }); %>
+        </div>
+      <% } else { %>
+        <p class="text-center text-gray-400">Belum ada data mitra.</p>
+      <% } %>
+    </div>
+    <!-- Testimoni -->
+    <div>
+      <h2 class="text-2xl font-bold text-center mb-8">Testimoni Alumni</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <% if (typeof testimoni !== 'undefined' && testimoni.length > 0) {
+          testimoni.forEach(function(t) { %>
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 text-center animate-on-scroll">
+          <img src="<%= t.foto %>" alt="<%= t.nama %>" class="w-16 h-16 rounded-full mx-auto mb-3 border-2 border-gold-400" />
+          <p class="italic text-gray-300 mb-3">"<%= t.pesan %>"</p>
+          <h4 class="font-bold"><%= t.nama %></h4>
+          <p class="text-sm text-gold-400"><%= t.jabatan %></p>
+        </div>
+        <% }); } %>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Script pengumuman modal -->
+<script>
+(function() {
+  const list = document.getElementById('pengumuman-list');
+  if (!list) return;
+  list.addEventListener('click', function(e) {
+    const btn = e.target.closest('.pengumuman-btn');
+    if (!btn) return;
+    const jenis = btn.getAttribute('data-jenis');
+    const url   = btn.getAttribute('data-url');
+    const judul = btn.getAttribute('data-judul');
+    openModal(jenis, url, judul);
+  });
+})();
+</script>
+
+<%- include('partials/footer') %>

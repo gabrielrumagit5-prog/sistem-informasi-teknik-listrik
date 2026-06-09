@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %> | D3 Teknik Listrik Polimdo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'poppins': ['Poppins', 'sans-serif'],
+          },
+          colors: {
+            'brand': {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              300: '#93c5fd',
+              400: '#60a5fa',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e3a8a',
+              900: '#0f172a',
+            },
+            'gold': {
+              400: '#facc15',
+              500: '#eab308',
+              600: '#ca8a04',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="font-poppins bg-white text-gray-800">
+  <div id="scroll-progress" style="position:fixed;top:0;left:0;width:0%;height:3px;background:linear-gradient(to right,#4f46e5,#facc15);z-index:10000;transition:width 0.1s ease;"></div>
+  <div id="preloader">
+  <div class="spinner"></div>
+</div>
+
+  <!-- Top Bar -->
+   
+  <div class="bg-brand-900 text-white text-sm py-2">
+    <div class="max-w-7xl mx-auto px-4 flex justify-between items-center">
+      <div class="flex space-x-4">
+        <span><i class="fas fa-phone mr-1"></i> (0431) 123456</span>
+        <span><i class="fas fa-envelope mr-1"></i> tekniklistrik@polimdo.ac.id</span>
+      </div>
+      <div class="flex space-x-3">
+  <a href="https://www.facebook.com/share/1EY4YtXphe/" target="_blank" rel="noopener"><i class="fab fa-facebook"></i></a>
+  <a href="https://www.instagram.com/polimdo.official/" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a>
+  <a href="https://www.youtube.com/@Polimdo_official" target="_blank" rel="noopener"><i class="fab fa-youtube"></i></a>
+</div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-md border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex justify-between items-center h-16">
+        <!-- Logo -->
+        <a href="/" class="flex items-center space-x-3">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/4/48/Logo_Politeknik_Negeri_Manado.png" alt="Logo Polimdo" class="h-10 w-auto" />
+  <div>
+    <h1 class="text-xl font-bold text-brand-800 leading-tight">Teknik Listrik</h1>
+    <p class="text-xs text-gray-500">Politeknik Negeri Manado</p>
+  </div>
+</a>
+        </a>
+
+        <!-- Desktop Menu -->
+        <div class="hidden lg:flex items-center space-x-8 font-medium text-gray-700">
+          <a href="/" class="hover:text-brand-600 transition border-b-2 border-transparent hover:border-brand-600 pb-1">Beranda</a>
+          <div class="relative group">
+            <a href="/tentang" class="hover:text-brand-600 transition flex items-center pb-1 border-b-2 border-transparent group-hover:border-brand-600">Profil <i class="fas fa-chevron-down ml-1 text-xs"></i></a>
+            <div class="absolute left-0 mt-2 bg-white shadow-xl rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 min-w-[200px] py-2 z-50">
+              <a href="/tentang" class="block px-4 py-2 text-sm hover:bg-brand-50 hover:text-brand-700">Tentang Prodi</a>
+              <a href="/dosen" class="block px-4 py-2 text-sm hover:bg-brand-50 hover:text-brand-700">Data Dosen</a>
+            </div>
+          </div>
+          <div class="relative group">
+            <a href="/kurikulum" class="hover:text-brand-600 transition flex items-center pb-1 border-b-2 border-transparent group-hover:border-brand-600">Akademik <i class="fas fa-chevron-down ml-1 text-xs"></i></a>
+            <div class="absolute left-0 mt-2 bg-white shadow-xl rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 min-w-[200px] py-2">
+              <a href="/kurikulum" class="block px-4 py-2 text-sm hover:bg-brand-50 hover:text-brand-700">Kurikulum</a>
+              <a href="/kalender" class="block px-4 py-2 text-sm hover:bg-brand-50 hover:text-brand-700">Kalender Akademik</a>
+            </div>
+          </div>
+          <a href="/fasilitas" class="hover:text-brand-600 transition border-b-2 border-transparent hover:border-brand-600 pb-1">Fasilitas</a>
+          <a href="/penelitian" class="hover:text-brand-600 transition border-b-2 border-transparent hover:border-brand-600 pb-1">Riset</a>
+          <a href="/kemahasiswaan" class="hover:text-brand-600 transition border-b-2 border-transparent hover:border-brand-600 pb-1">Kemahasiswaan</a>
+          <a href="/berita" class="hover:text-brand-600 transition border-b-2 border-transparent hover:border-brand-600 pb-1">Berita</a>
+          <a href="/galeri" class="hover:text-brand-600 transition border-b-2 border-transparent hover:border-brand-600 pb-1">Galeri</a>
+          <a href="/kontak" class="bg-brand-600 text-white px-5 py-2 rounded-full hover:bg-brand-700 transition shadow">Kontak</a>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <div class="lg:hidden">
+          <button id="menu-btn" class="text-gray-700 focus:outline-none p-2">
+            <i class="fas fa-bars text-2xl"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t shadow-lg">
+      <div class="px-4 py-3 space-y-2">
+        <a href="/" class="block py-2 text-gray-700 font-medium">Beranda</a>
+        <a href="/tentang" class="block py-2 text-gray-700 font-medium">Profil</a>
+        <a href="/dosen" class="block py-2 text-gray-700 font-medium pl-4">- Dosen</a>
+        <a href="/kurikulum" class="block py-2 text-gray-700 font-medium">Akademik</a>
+        <a href="/kalender" class="block py-2 text-gray-700 font-medium pl-4">- Kalender</a>
+        <a href="/fasilitas" class="block py-2 text-gray-700 font-medium">Fasilitas</a>
+        <a href="/penelitian" class="block py-2 text-gray-700 font-medium">Riset</a>
+        <a href="/kemahasiswaan" class="block py-2 text-gray-700 font-medium">Kemahasiswaan</a>
+        <a href="/berita" class="block py-2 text-gray-700 font-medium">Berita</a>
+        <a href="/galeri" class="block py-2 text-gray-700 font-medium">Galeri</a>
+        <a href="/kontak" class="block py-2 text-brand-600 font-bold">Kontak</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>

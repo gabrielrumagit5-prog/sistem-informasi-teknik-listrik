@@ -1,0 +1,152 @@
+<%- include('partials/header') %>
+
+<!-- Hero Banner dengan Overlay Pattern -->
+<section class="relative bg-gradient-to-br from-brand-900 via-brand-800 to-brand-700 text-white py-28 overflow-hidden">
+  <div class="absolute inset-0 opacity-10">
+    <div class="absolute inset-0 bg-[url('/images/gedung-polimdo.png')] bg-cover bg-center"></div>
+  </div>
+  <!-- Decorative circles -->
+  <div class="absolute top-0 right-0 w-96 h-96 bg-gold-500/20 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl"></div>
+  <div class="absolute bottom-0 left-0 w-72 h-72 bg-brand-500/20 rounded-full translate-y-1/2 -translate-x-1/2 blur-3xl"></div>
+  <div class="relative max-w-4xl mx-auto text-center px-4">
+    <p class="text-gold-400 font-semibold tracking-widest mb-3 uppercase text-sm">Profil Program Studi</p>
+    <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-4">Tentang Kami</h1>
+    <p class="text-lg text-gray-200 max-w-2xl mx-auto">Mengenal lebih dekat Program Studi D3 Teknik Listrik Politeknik Negeri Manado</p>
+  </div>
+</section>
+
+<!-- Konten + Sticky Sidebar -->
+<section class="py-16 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="flex flex-col lg:flex-row gap-10">
+      
+      <!-- Sidebar Sticky -->
+      <aside class="lg:w-1/4">
+        <div class="sticky top-24 bg-white rounded-2xl shadow-md p-6 border border-gray-100">
+          <h3 class="font-bold text-lg text-brand-800 mb-5 flex items-center gap-2">
+            <i class="fas fa-compass text-gold-500"></i> Navigasi
+          </h3>
+          <nav class="space-y-1">
+            <a href="#visi" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 hover:bg-brand-50 hover:text-brand-700 transition font-medium text-sm">
+              <i class="fas fa-eye w-5 text-center"></i> Visi
+            </a>
+            <a href="#misi" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 hover:bg-brand-50 hover:text-brand-700 transition font-medium text-sm">
+              <i class="fas fa-bullseye w-5 text-center"></i> Misi
+            </a>
+            <a href="#sejarah" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 hover:bg-brand-50 hover:text-brand-700 transition font-medium text-sm">
+              <i class="fas fa-history w-5 text-center"></i> Sejarah
+            </a>
+            <a href="#akreditasi" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 hover:bg-brand-50 hover:text-brand-700 transition font-medium text-sm">
+              <i class="fas fa-award w-5 text-center"></i> Akreditasi
+            </a>
+            <a href="#struktur" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 hover:bg-brand-50 hover:text-brand-700 transition font-medium text-sm">
+              <i class="fas fa-sitemap w-5 text-center"></i> Struktur Organisasi
+            </a>
+          </nav>
+        </div>
+      </aside>
+
+      <!-- Konten Utama -->
+      <div class="lg:w-3/4 space-y-10">
+        
+        <% if (typeof tentang !== 'undefined') { %>
+
+        <!-- Visi -->
+        <div id="visi" class="bg-white rounded-2xl shadow-md p-8 border border-gray-100 animate-on-scroll hover:shadow-lg transition">
+          <div class="flex items-center mb-5">
+            <div class="bg-gold-100 text-gold-600 w-12 h-12 rounded-xl flex items-center justify-center mr-4">
+              <i class="fas fa-eye text-xl"></i>
+            </div>
+            <h2 class="text-2xl font-bold text-gray-800">Visi</h2>
+          </div>
+          <p class="text-gray-700 leading-relaxed text-lg"><%= tentang.visi %></p>
+        </div>
+
+        <!-- Misi -->
+        <div id="misi" class="bg-white rounded-2xl shadow-md p-8 border border-gray-100 animate-on-scroll hover:shadow-lg transition">
+          <div class="flex items-center mb-5">
+            <div class="bg-blue-100 text-blue-600 w-12 h-12 rounded-xl flex items-center justify-center mr-4">
+              <i class="fas fa-bullseye text-xl"></i>
+            </div>
+            <h2 class="text-2xl font-bold text-gray-800">Misi</h2>
+          </div>
+          <ul class="space-y-3">
+            <% if (tentang.misi) { tentang.misi.forEach((m, i) => { %>
+            <li class="flex items-start gap-3 text-gray-700">
+              <span class="bg-brand-100 text-brand-700 font-bold w-7 h-7 rounded-full flex items-center justify-center text-sm shrink-0 mt-0.5"><%= i + 1 %></span>
+              <span class="leading-relaxed"><%= m %></span>
+            </li>
+            <% })} %>
+          </ul>
+        </div>
+
+        <!-- Sejarah -->
+        <div id="sejarah" class="bg-white rounded-2xl shadow-md p-8 border border-gray-100 animate-on-scroll hover:shadow-lg transition">
+          <div class="flex items-center mb-5">
+            <div class="bg-green-100 text-green-600 w-12 h-12 rounded-xl flex items-center justify-center mr-4">
+              <i class="fas fa-history text-xl"></i>
+            </div>
+            <h2 class="text-2xl font-bold text-gray-800">Sejarah Singkat</h2>
+          </div>
+          <p class="text-gray-700 leading-relaxed"><%= tentang.sejarah %></p>
+        </div>
+
+        <!-- Akreditasi -->
+        <div id="akreditasi" class="bg-white rounded-2xl shadow-md p-8 border border-gray-100 animate-on-scroll hover:shadow-lg transition">
+          <div class="flex items-center mb-5">
+            <div class="bg-purple-100 text-purple-600 w-12 h-12 rounded-xl flex items-center justify-center mr-4">
+              <i class="fas fa-award text-xl"></i>
+            </div>
+            <h2 class="text-2xl font-bold text-gray-800">Akreditasi</h2>
+          </div>
+          <div class="flex items-center gap-6 flex-wrap">
+            <div class="bg-green-50 text-green-700 font-bold text-3xl px-6 py-4 rounded-2xl"><%= tentang.akreditasi.nilai %></div>
+            <div>
+              <p class="text-gray-700">Lembaga: <strong><%= tentang.akreditasi.lembaga %></strong></p>
+              <p class="text-gray-700">Tahun: <strong><%= tentang.akreditasi.tahun %></strong></p>
+              <p class="text-gray-700">Berlaku hingga: <strong><%= tentang.akreditasi.berlaku_hingga %></strong></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Struktur Organisasi -->
+        <div id="struktur" class="bg-white rounded-2xl shadow-md p-8 border border-gray-100 animate-on-scroll hover:shadow-lg transition">
+          <div class="flex items-center mb-5">
+            <div class="bg-red-100 text-red-600 w-12 h-12 rounded-xl flex items-center justify-center mr-4">
+              <i class="fas fa-sitemap text-xl"></i>
+            </div>
+            <h2 class="text-2xl font-bold text-gray-800">Struktur Organisasi</h2>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="min-w-full text-left">
+              <thead>
+                <tr class="bg-brand-50 text-brand-800">
+                  <th class="py-3 px-5 font-semibold rounded-l-lg">Jabatan</th>
+                  <th class="py-3 px-5 font-semibold rounded-r-lg">Nama</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% if (tentang.struktur_organisasi) { tentang.struktur_organisasi.forEach(so => { %>
+                <tr class="border-b border-gray-100 hover:bg-gray-50 transition">
+                  <td class="py-3 px-5"><%= so.jabatan %></td>
+                  <td class="py-3 px-5 font-medium"><%= so.nama %></td>
+                </tr>
+                <% })} %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <% } else { %>
+        <div class="text-center py-20 bg-white rounded-2xl shadow">
+          <i class="fas fa-info-circle text-5xl text-gray-300 mb-4"></i>
+          <h3 class="text-xl font-bold text-gray-500">Data profil belum tersedia</h3>
+        </div>
+        <% } %>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

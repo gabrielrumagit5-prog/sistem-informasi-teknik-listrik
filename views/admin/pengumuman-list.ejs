@@ -1,0 +1,35 @@
+<%- include('../partials/header') %>
+<div class="mb-4">
+  <a href="/admin/dashboard" class="text-sm text-brand-600 hover:underline">
+    <i class="fas fa-arrow-left mr-1"></i> Kembali ke Dashboard
+  </a>
+</div>
+<div class="max-w-7xl mx-auto py-12 px-4">
+  <div class="flex justify-between items-center mb-6">
+    <h1 class="text-3xl font-bold text-brand-800">Kelola Pengumuman</h1>
+    <a href="/admin/pengumuman/tambah" class="bg-brand-600 text-white px-4 py-2 rounded-lg">+ Tambah</a>
+  </div>
+  <div class="space-y-4">
+    <% pengumuman.forEach((p, index) => { %>
+    <div class="bg-white rounded-xl shadow p-6 flex justify-between items-center">
+      <div>
+        <h3 class="font-bold text-lg"><%= p.judul %></h3>
+        <p class="text-sm text-gray-500"><%= p.tanggal %> - <%= p.kategori %></p>
+      </div>
+      <form action="/admin/pengumuman/<%= p.id %>?_method=DELETE" method="POST">
+        <button class="bg-red-100 text-red-800 px-3 py-1 rounded">Hapus</button>
+      </form>
+    </div>
+    <% }) %>
+  </div>
+</div>
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const toastMsg = params.get('toast');
+  if (toastMsg) {
+    showToast(decodeURIComponent(toastMsg), 'success');
+    // Bersihkan URL agar tidak muncul lagi saat refresh
+    window.history.replaceState({}, document.title, window.location.pathname);
+  }
+</script>
+<%- include('../partials/footer') %>

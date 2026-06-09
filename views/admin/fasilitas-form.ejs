@@ -1,0 +1,47 @@
+<%- include('../partials/header') %>
+<div class="max-w-2xl mx-auto py-12 px-4">
+  <a href="/admin/fasilitas" class="text-sm text-brand-600 hover:underline mb-4 inline-block">
+    <i class="fas fa-arrow-left mr-1"></i> Kembali ke Fasilitas
+  </a>
+  <h1 class="text-3xl font-bold text-brand-800 mb-6"><%= title %></h1>
+
+  <form action="<%= action %>" method="POST" enctype="multipart/form-data" class="bg-white p-8 rounded-2xl shadow">
+    <div class="mb-4">
+      <label class="block text-gray-700 font-medium mb-1">Nama Fasilitas</label>
+      <input type="text" name="nama" value="<%= fasilitas ? fasilitas.nama : '' %>" required 
+             class="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500">
+    </div>
+
+    <div class="mb-4">
+      <label class="block text-gray-700 font-medium mb-1">Deskripsi</label>
+      <textarea name="deskripsi" rows="4" required 
+                class="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500"><%= fasilitas ? fasilitas.deskripsi : '' %></textarea>
+    </div>
+
+    <div class="mb-6">
+      <label class="block text-gray-700 font-medium mb-1">Gambar</label>
+      <div class="flex flex-col space-y-2">
+        <div>
+          <label class="text-sm text-gray-600">Upload dari komputer:</label>
+          <input type="file" name="gambar_file" accept="image/*" class="w-full border rounded-lg px-4 py-2">
+        </div>
+        <div>
+          <label class="text-sm text-gray-600">Atau masukkan URL:</label>
+          <input type="url" name="gambar" value="<%= fasilitas ? fasilitas.gambar : '' %>" class="w-full border rounded-lg px-4 py-2" placeholder="https://...">
+        </div>
+        <% if (fasilitas && fasilitas.gambar) { %>
+        <div class="mt-2">
+          <p class="text-sm text-gray-500 mb-1">Gambar saat ini:</p>
+          <img src="<%= fasilitas.gambar %>" alt="Preview" class="w-32 h-24 object-cover rounded-lg border">
+        </div>
+        <% } %>
+      </div>
+    </div>
+
+    <button type="submit" class="bg-brand-600 text-white px-6 py-2 rounded-lg hover:bg-brand-700 transition font-semibold">
+      <i class="fas fa-save mr-2"></i> Simpan
+    </button>
+    <a href="/admin/fasilitas" class="ml-3 text-gray-600 hover:underline">Batal</a>
+  </form>
+</div>
+<%- include('../partials/footer') %>

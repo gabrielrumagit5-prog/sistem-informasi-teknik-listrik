@@ -1,0 +1,81 @@
+<%- include('../partials/header') %>
+<div class="max-w-2xl mx-auto py-12 px-4">
+  <a href="/admin/dosen" class="text-sm text-brand-600 hover:underline mb-4 inline-block">
+    <i class="fas fa-arrow-left mr-1"></i> Kembali
+  </a>
+  <h1 class="text-3xl font-bold text-brand-800 mb-6"><%= title %></h1>
+  <form action="<%= action %>" method="POST" enctype="multipart/form-data" class="bg-white p-8 rounded-2xl shadow">
+    <!-- NIDN -->
+    <div class="mb-4">
+      <label class="block text-gray-700">NIDN</label>
+      <input type="text" name="nidn" value="<%= dosen ? dosen.nidn : '' %>" required class="w-full border rounded-lg px-4 py-2">
+    </div>
+    <!-- Nama -->
+    <div class="mb-4">
+      <label class="block text-gray-700">Nama Lengkap</label>
+      <input type="text" name="nama" value="<%= dosen ? dosen.nama : '' %>" required class="w-full border rounded-lg px-4 py-2">
+    </div>
+    <!-- Jabatan -->
+    <div class="mb-4">
+      <label class="block text-gray-700">Jabatan Fungsional</label>
+      <input type="text" name="jabatan" value="<%= dosen ? dosen.jabatan : '' %>" required class="w-full border rounded-lg px-4 py-2">
+    </div>
+    <!-- Bidang -->
+    <div class="mb-4">
+      <label class="block text-gray-700">Bidang Keahlian</label>
+      <input type="text" name="bidang" value="<%= dosen ? dosen.bidang : '' %>" required class="w-full border rounded-lg px-4 py-2">
+    </div>
+    <!-- Email -->
+    <div class="mb-4">
+      <label class="block text-gray-700">Email</label>
+      <input type="email" name="email" value="<%= dosen ? dosen.email : '' %>" required class="w-full border rounded-lg px-4 py-2">
+    </div>
+    <!-- Foto -->
+    <div class="mb-6">
+      <label class="block text-gray-700 font-medium mb-1">Foto</label>
+      <div class="flex flex-col space-y-2">
+        <div>
+          <label class="text-sm text-gray-600">Upload dari komputer:</label>
+          <input type="file" name="foto_file" accept="image/*" class="w-full border rounded-lg px-4 py-2">
+        </div>
+        <div>
+          <label class="text-sm text-gray-600">Atau masukkan URL (jika tidak upload):</label>
+          <input type="url" name="foto" value="<%= dosen ? dosen.foto : '' %>" class="w-full border rounded-lg px-4 py-2" placeholder="https://...">
+        </div>
+        <% if (dosen && dosen.foto) { %>
+        <div class="mt-2">
+          <p class="text-sm text-gray-500 mb-1">Foto saat ini:</p>
+          <img src="<%= dosen.foto %>" alt="Preview" class="w-24 h-24 object-cover rounded-lg border">
+        </div>
+        <% } %>
+      </div>
+    </div>
+
+    <!-- Jurnal, Akademik, Penelitian -->
+    <div class="border-t mt-6 pt-6">
+      <h3 class="font-bold text-lg mb-4">Publikasi & Penelitian</h3>
+      
+      <div class="mb-6">
+        <label class="block text-gray-700 font-medium mb-1">Jurnal (format JSON)</label>
+        <textarea name="jurnal" rows="5" class="w-full border rounded-lg px-4 py-2 text-sm font-mono"><%= dosen ? JSON.stringify(dosen.jurnal || [], null, 2) : '[]' %></textarea>
+        <p class="text-xs text-gray-500 mt-1">Contoh: [{"judul":"Judul Jurnal", "tahun":2025, "link":"https://..."}]</p>
+      </div>
+
+      <div class="mb-6">
+        <label class="block text-gray-700 font-medium mb-1">Riwayat Akademik</label>
+        <textarea name="akademik" rows="5" class="w-full border rounded-lg px-4 py-2 text-sm font-mono"><%= dosen ? JSON.stringify(dosen.akademik || [], null, 2) : '[]' %></textarea>
+        <p class="text-xs text-gray-500 mt-1">Contoh: [{"gelar":"S2 Teknik Elektro", "universitas":"UI", "tahun":2018}]</p>
+      </div>
+
+      <div class="mb-6">
+        <label class="block text-gray-700 font-medium mb-1">Penelitian</label>
+        <textarea name="penelitian" rows="5" class="w-full border rounded-lg px-4 py-2 text-sm font-mono"><%= dosen ? JSON.stringify(dosen.penelitian || [], null, 2) : '[]' %></textarea>
+        <p class="text-xs text-gray-500 mt-1">Contoh: [{"judul":"Optimasi Sistem Hibrida", "tahun":2024, "sumber_dana":"Hibah Dikti"}]</p>
+      </div>
+    </div>
+
+    <button type="submit" class="bg-brand-600 text-white px-6 py-2 rounded-lg hover:bg-brand-700">Simpan</button>
+    <a href="/admin/dosen" class="ml-3 text-gray-600 hover:underline">Batal</a>
+  </form>
+</div>
+<%- include('../partials/footer') %>

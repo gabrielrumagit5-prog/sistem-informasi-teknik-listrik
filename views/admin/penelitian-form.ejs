@@ -1,0 +1,47 @@
+<%- include('../partials/header') %>
+<div class="max-w-2xl mx-auto py-12 px-4">
+  <a href="/admin/penelitian" class="text-sm text-brand-600 hover:underline mb-4 inline-block">
+    <i class="fas fa-arrow-left mr-1"></i> Kembali
+  </a>
+  <h1 class="text-3xl font-bold text-brand-800 mb-6"><%= title %></h1>
+
+  <form action="<%= action %>" method="POST" enctype="multipart/form-data" class="bg-white p-8 rounded-2xl shadow">
+    <div class="mb-4">
+      <label class="block text-gray-700">Judul Penelitian</label>
+      <input type="text" name="judul" value="<%= penelitian ? penelitian.judul : '' %>" required class="w-full border rounded-lg px-4 py-2">
+    </div>
+    <div class="mb-4">
+      <label class="block text-gray-700">Ketua Peneliti</label>
+      <input type="text" name="ketua" value="<%= penelitian ? penelitian.ketua : '' %>" required class="w-full border rounded-lg px-4 py-2">
+    </div>
+    <div class="grid grid-cols-2 gap-4 mb-4">
+      <div>
+        <label class="block text-gray-700">Tahun</label>
+        <input type="number" name="tahun" value="<%= penelitian ? penelitian.tahun : '' %>" required class="w-full border rounded-lg px-4 py-2">
+      </div>
+      <div>
+        <label class="block text-gray-700">Sumber Dana</label>
+        <input type="text" name="sumber_dana" value="<%= penelitian ? penelitian.sumber_dana : '' %>" required class="w-full border rounded-lg px-4 py-2">
+      </div>
+    </div>
+    <div class="mb-4">
+      <label class="block text-gray-700">Abstrak / Deskripsi</label>
+      <textarea name="abstrak" rows="4" required class="w-full border rounded-lg px-4 py-2"><%= penelitian ? penelitian.abstrak : '' %></textarea>
+    </div>
+    <div class="mb-4">
+      <label class="block text-gray-700">URL Publikasi (opsional)</label>
+      <input type="url" name="url" value="<%= penelitian ? penelitian.url : '' %>" class="w-full border rounded-lg px-4 py-2">
+    </div>
+    <div class="mb-6">
+      <label class="block text-gray-700">Gambar / Thumbnail</label>
+      <input type="file" name="gambar_file" accept="image/*" class="w-full border rounded-lg px-4 py-2 mb-2">
+      <input type="url" name="gambar" value="<%= penelitian ? penelitian.gambar : '' %>" placeholder="Atau masukkan URL" class="w-full border rounded-lg px-4 py-2">
+      <% if (penelitian && penelitian.gambar) { %>
+      <img src="<%= penelitian.gambar %>" class="h-24 mt-2 rounded">
+      <% } %>
+    </div>
+    <button type="submit" class="bg-brand-600 text-white px-6 py-2 rounded-lg">Simpan</button>
+    <a href="/admin/penelitian" class="ml-3 text-gray-600">Batal</a>
+  </form>
+</div>
+<%- include('../partials/footer') %>

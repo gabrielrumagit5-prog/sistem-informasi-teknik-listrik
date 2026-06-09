@@ -1,0 +1,32 @@
+<%- include('../partials/header') %>
+<a href="/admin/berita" class="text-sm text-brand-600 hover:underline mb-4 inline-block">
+  <i class="fas fa-arrow-left mr-1"></i> Kembali ke Daftar Berita
+</a>
+<div class="max-w-3xl mx-auto py-12 px-4">
+  <h1 class="text-3xl font-bold text-brand-800 mb-6"><%= title %></h1>
+  <form action="<%= action %>" method="POST" class="bg-white p-8 rounded-2xl shadow">
+    <div class="mb-4">
+      <label>Judul</label>
+      <input type="text" name="judul" value="<%= berita ? berita.judul : '' %>" required class="w-full border rounded-lg px-4 py-2">
+    </div>
+    <div class="mb-4">
+      <label>Tanggal (contoh: 1 Januari 2025)</label>
+      <input type="text" name="tanggal" value="<%= berita ? berita.tanggal : '' %>" required class="w-full border rounded-lg px-4 py-2">
+    </div>
+    <div class="mb-4">
+      <label>Ringkasan</label>
+      <textarea name="ringkasan" rows="3" required class="w-full border rounded-lg px-4 py-2"><%= berita ? berita.ringkasan : '' %></textarea>
+    </div>
+    <div class="mb-4">
+      <label>URL Gambar</label>
+      <input type="url" name="gambar" value="<%= berita ? berita.gambar : '' %>" required class="w-full border rounded-lg px-4 py-2">
+    </div>
+    <div class="mb-4">
+      <label>Isi Berita (HTML)</label>
+      <textarea name="isi" rows="6" required class="w-full border rounded-lg px-4 py-2"><%= berita ? berita.isi : '' %></textarea>
+    </div>
+    <button type="submit" class="bg-brand-600 text-white px-6 py-2 rounded-lg">Simpan</button>
+    <a href="/admin/berita" class="ml-3 text-gray-600">Batal</a>
+  </form>
+</div>
+<%- include('../partials/footer') %>

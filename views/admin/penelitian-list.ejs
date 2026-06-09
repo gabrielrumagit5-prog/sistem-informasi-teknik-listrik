@@ -1,0 +1,37 @@
+<%- include('../partials/header') %>
+<div class="max-w-7xl mx-auto py-12 px-4">
+  <div class="mb-4">
+    <a href="/admin/dashboard" class="text-sm text-brand-600 hover:underline">
+      <i class="fas fa-arrow-left mr-1"></i> Kembali ke Dashboard
+    </a>
+  </div>
+  <div class="flex justify-between items-center mb-6">
+    <h1 class="text-3xl font-bold text-brand-800">Kelola Penelitian & Pengabdian</h1>
+    <a href="/admin/penelitian/tambah" class="bg-brand-600 text-white px-4 py-2 rounded-lg">+ Tambah</a>
+  </div>
+
+  <% if (penelitian && penelitian.length > 0) { %>
+    <div class="space-y-4">
+      <% penelitian.forEach(p => { %>
+      <div class="bg-white rounded-xl shadow-md p-6 flex flex-col md:flex-row gap-4">
+        <img src="<%= p.gambar %>" alt="<%= p.judul %>" class="w-full md:w-48 h-32 object-cover rounded-lg">
+        <div class="flex-1">
+          <h3 class="font-bold text-xl text-gray-800"><%= p.judul %></h3>
+          <p class="text-sm text-gray-500">Ketua: <%= p.ketua %> | Tahun: <%= p.tahun %> | Dana: <%= p.sumber_dana %></p>
+          <p class="text-gray-600 mt-2 text-sm"><%= p.abstrak %></p>
+          <% if (p.url) { %><a href="<%= p.url %>" target="_blank" class="text-blue-600 text-sm hover:underline">Lihat Publikasi</a><% } %>
+        </div>
+        <div class="flex items-start gap-2">
+          <a href="/admin/penelitian/<%= p.id %>/edit" class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded text-sm">Edit</a>
+          <form action="/admin/penelitian/<%= p.id %>?_method=DELETE" method="POST" onsubmit="return confirm('Hapus?')">
+            <button class="bg-red-100 text-red-800 px-3 py-1 rounded text-sm">Hapus</button>
+          </form>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+  <% } else { %>
+    <p class="text-gray-500">Belum ada data penelitian.</p>
+  <% } %>
+</div>
+<%- include('../partials/footer') %>

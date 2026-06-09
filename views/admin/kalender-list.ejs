@@ -1,0 +1,52 @@
+<%- include('../partials/header') %>
+<div class="mb-4">
+  <a href="/admin/dashboard" class="text-sm text-brand-600 hover:underline">
+    <i class="fas fa-arrow-left mr-1"></i> Kembali ke Dashboard
+  </a>
+</div>
+<div class="max-w-5xl mx-auto py-12 px-4">
+  <h1 class="text-3xl font-bold text-brand-800 mb-6">Kalender Akademik</h1>
+  <div class="bg-white rounded-xl shadow p-6 mb-8">
+    <h2 class="font-bold text-xl mb-4">Tahun Akademik & Semester</h2>
+    <form action="/admin/kalender/tahun" method="POST" class="flex gap-4">
+      <input type="text" name="tahun_akademik" value="<%= kalender.tahun_akademik %>" class="border rounded px-3 py-2">
+      <select name="semester" class="border rounded px-3 py-2">
+        <option value="Ganjil" <%= kalender.semester === 'Ganjil' ? 'selected' : '' %>>Ganjil</option>
+        <option value="Genap" <%= kalender.semester === 'Genap' ? 'selected' : '' %>>Genap</option>
+      </select>
+      <button class="bg-brand-600 text-white px-4 py-2 rounded">Update</button>
+    </form>
+  </div>
+  <div class="bg-white rounded-xl shadow p-6">
+    <div class="flex justify-between items-center mb-4">
+      <h2 class="font-bold text-xl">Kegiatan</h2>
+      <a href="/admin/kalender/tambah" class="bg-brand-600 text-white px-4 py-2 rounded">+ Tambah</a>
+    </div>
+    <table class="w-full">
+      <thead class="bg-gray-50"><tr><th class="py-2 px-4">Tanggal</th><th class="py-2 px-4">Kegiatan</th><th class="py-2 px-4">Aksi</th></tr></thead>
+      <tbody>
+        <% kalender.kegiatan.forEach((k, i) => { %>
+        <tr class="border-t">
+          <td class="py-2 px-4"><%= k.tanggal %></td>
+          <td class="py-2 px-4"><%= k.kegiatan %></td>
+          <td class="py-2 px-4">
+            <form action="/admin/kalender/<%= i %>?_method=DELETE" method="POST">
+              <button class="text-red-600 hover:underline">Hapus</button>
+            </form>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const toastMsg = params.get('toast');
+  if (toastMsg) {
+    showToast(decodeURIComponent(toastMsg), 'success');
+    // Bersihkan URL agar tidak muncul lagi saat refresh
+    window.history.replaceState({}, document.title, window.location.pathname);
+  }
+</script>
+<%- include('../partials/footer') %>

@@ -1,0 +1,14 @@
+<%- include('../partials/header') %>
+<a href="/admin/kurikulum" class="text-sm text-brand-600 hover:underline mb-4 inline-block">
+  <i class="fas fa-arrow-left mr-1"></i> Kembali ke Kurikulum
+</a>
+<div class="max-w-2xl mx-auto py-12 px-4">
+  <h1 class="text-3xl font-bold text-brand-800 mb-6">Edit Semester <%= semester.semester %></h1>
+  <form action="/admin/kurikulum/<%= semester.semester %>" method="POST" class="bg-white p-8 rounded-2xl shadow">
+    <label class="block mb-2 font-semibold">Mata Kuliah (satu per baris)</label>
+    <textarea name="matakuliah" rows="10" required class="w-full border rounded-lg px-4 py-2"><%= semester.matakuliah.join('\n') %></textarea>
+    <button type="submit" class="bg-brand-600 text-white px-6 py-2 rounded-lg mt-4">Simpan</button>
+    <a href="/admin/kurikulum" class="ml-3 text-gray-600">Batal</a>
+  </form>
+</div>
+<%- include('../partials/footer') %>

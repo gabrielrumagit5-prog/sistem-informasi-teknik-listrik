@@ -1,0 +1,57 @@
+<%- include('partials/header') %>
+
+<!-- Banner Kurikulum -->
+<section class="bg-gradient-to-r from-brand-900 to-brand-700 text-white py-20">
+  <div class="max-w-4xl mx-auto text-center px-4">
+    <p class="text-gold-400 font-semibold tracking-wider mb-2">AKADEMIK</p>
+    <h1 class="text-4xl md:text-5xl font-bold">Kurikulum</h1>
+    <p class="mt-4 text-gray-200">Struktur Mata Kuliah D3 Teknik Listrik - 6 Semester</p>
+  </div>
+</section>
+
+<!-- Timeline Kurikulum -->
+<section class="py-16 bg-gray-50">
+  <div class="max-w-5xl mx-auto px-4">
+    
+    <% if (typeof kurikulum !== 'undefined' && kurikulum.length > 0) { %>
+    <div class="space-y-8">
+      <% kurikulum.forEach((sem, index) => { %>
+      <div class="relative flex flex-col md:flex-row gap-6 animate-on-scroll">
+        
+        <!-- Label Semester -->
+        <div class="md:w-1/4 flex md:justify-end">
+          <div class="bg-brand-600 text-white rounded-2xl p-4 text-center shadow-lg md:sticky md:top-24 h-fit">
+            <span class="text-sm font-semibold tracking-wider">SEMESTER</span>
+            <div class="text-4xl font-extrabold"><%= sem.semester %></div>
+            <div class="text-xs text-blue-100 mt-1"><%= sem.matakuliah.length %> Mata Kuliah</div>
+          </div>
+        </div>
+
+        <!-- Card Mata Kuliah -->
+        <div class="md:w-3/4 bg-white rounded-2xl shadow-md p-6 hover:shadow-xl transition">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <% sem.matakuliah.forEach(mk => { %>
+            <div class="flex items-center gap-3 bg-gray-50 rounded-lg p-3 hover:bg-brand-50 transition cursor-default">
+              <span class="bg-brand-100 text-brand-700 w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold shrink-0">
+                <i class="fas fa-check"></i>
+              </span>
+              <span class="text-gray-700 text-sm"><%= mk %></span>
+            </div>
+            <% }) %>
+          </div>
+        </div>
+
+      </div>
+      <% }) %>
+    </div>
+    <% } else { %>
+    <div class="text-center py-16">
+      <i class="fas fa-book-open text-6xl text-gray-300 mb-4"></i>
+      <h3 class="text-xl font-bold text-gray-500">Belum ada data kurikulum</h3>
+    </div>
+    <% } %>
+
+  </div>
+</section>
+
+<%- include('partials/footer') %>

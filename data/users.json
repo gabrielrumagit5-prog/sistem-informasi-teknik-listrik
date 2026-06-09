@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "username": "superadmin",
+    "password": "superadmin123",
+    "role": "superadmin",
+    "dosen_id": null
+  },
+  {
+    "id": 2,
+    "username": "Gabriel",
+    "password": "123",
+    "role": "dosen",
+    "dosen_id": 1
+  },
+  {
+    "id": 3,
+    "username": "gabs2",
+    "password": "123",
+    "role": "dosen",
+    "dosen_id": 2
+  },
+  {
+    "id": 4,
+    "username": "yuda",
+    "password": "123",
+    "role": "dosen",
+    "dosen_id": 3
+  },
+  {
+    "id": 5,
+    "username": "rumagit",
+    "password": "123",
+    "role": "dosen",
+    "dosen_id": 4
+  }
+]

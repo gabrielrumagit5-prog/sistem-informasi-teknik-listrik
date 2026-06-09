@@ -1,0 +1,65 @@
+<%- include('partials/header') %>
+
+<!-- Banner -->
+<section class="bg-gradient-to-r from-brand-900 to-brand-700 text-white py-24">
+  <div class="max-w-4xl mx-auto text-center px-4">
+    <h1 class="text-4xl md:text-5xl font-bold">Kontak Kami</h1>
+    <p class="mt-4 text-lg">Hubungi Prodi D3 Teknik Listrik Polimdo</p>
+  </div>
+</section>
+
+<!-- Konten -->
+<section class="py-12 max-w-6xl mx-auto px-4">
+  <div class="grid md:grid-cols-2 gap-10">
+    
+    <!-- Informasi Kontak -->
+    <div class="bg-white rounded-2xl shadow-md p-8">
+      <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+        <i class="fas fa-address-card text-brand-600 mr-3"></i> Informasi Kontak
+      </h2>
+      <div class="space-y-5 text-gray-600">
+        <div class="flex items-start">
+          <i class="fas fa-map-marker-alt text-brand-600 mt-1 mr-3"></i>
+          <span>Jl. Raya Politeknik, Kel. Buha, Kec. Mapanget, Manado 95252</span>
+        </div>
+        <div class="flex items-center">
+          <i class="fas fa-phone text-brand-600 mr-3"></i>
+          <span>(0431) 123456</span>
+        </div>
+        <div class="flex items-center">
+          <i class="fas fa-envelope text-brand-600 mr-3"></i>
+          <a href="mailto:tekniklistrik@polimdo.ac.id" class="hover:underline">tekniklistrik@polimdo.ac.id</a>
+        </div>
+        <div class="flex items-center">
+          <i class="fas fa-clock text-brand-600 mr-3"></i>
+          <span>Senin – Jumat, 08.00 – 16.00 WITA</span>
+        </div>
+      </div>
+
+      <!-- Social Links -->
+      <div class="mt-8">
+        <h3 class="font-semibold text-gray-800 mb-3">Ikuti Kami</h3>
+        <div class="flex space-x-4 text-2xl">
+          <a href="https://www.facebook.com/polimdo.ac.id" target="_blank" rel="noopener" class="text-blue-600 hover:text-blue-800"><i class="fab fa-facebook"></i></a>
+          <a href="https://www.instagram.com/polimdo.official/" target="_blank" rel="noopener" class="text-pink-600 hover:text-pink-800"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.youtube.com/@Polimdo_official" target="_blank" rel="noopener" class="text-red-600 hover:text-red-800"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Peta Google Maps -->
+    <div class="bg-white rounded-2xl shadow-md overflow-hidden">
+      <iframe 
+        src="https://maps.google.com/maps?q=Politeknik+Negeri+Manado&t=&z=15&ie=UTF8&iwloc=&output=embed"
+        width="100%" 
+        height="100%" 
+        style="border:0; min-height:400px;" 
+        allowfullscreen="" 
+        loading="lazy">
+      </iframe>
+    </div>
+
+  </div>
+</section>
+
+<%- include('partials/footer') %>

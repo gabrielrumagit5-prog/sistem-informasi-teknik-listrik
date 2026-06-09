@@ -1,0 +1,107 @@
+  </main>
+
+  <footer class="bg-brand-900 text-white pt-16 pb-6">
+    <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div>
+        <h4 class="text-xl font-bold mb-4 flex items-center">
+          <i class="fas fa-bolt text-gold-400 mr-2"></i> D3 Teknik Listrik
+        </h4>
+        <p class="text-gray-400 text-sm leading-relaxed">Politeknik Negeri Manado (Polimdo) - Program studi vokasi unggulan di bidang ketenagalistrikan.</p>
+      </div>
+      <div>
+        <h5 class="font-semibold mb-3 text-lg">Tautan Cepat</h5>
+        <ul class="space-y-2 text-sm text-gray-400">
+          <li><a href="/tentang" class="hover:text-white transition">Profil</a></li>
+          <li><a href="/kurikulum" class="hover:text-white transition">Kurikulum</a></li>
+          <li><a href="/dosen" class="hover:text-white transition">Dosen</a></li>
+          <li><a href="/fasilitas" class="hover:text-white transition">Fasilitas</a></li>
+          <li><a href="/berita" class="hover:text-white transition">Berita</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5 class="font-semibold mb-3 text-lg">Kontak</h5>
+        <ul class="space-y-2 text-sm text-gray-400">
+          <li><i class="fas fa-map-marker-alt mr-2"></i> Jl. Raya Politeknik, Buha, Manado</li>
+          <li><i class="fas fa-phone mr-2"></i> (0431) 123456</li>
+          <li><i class="fas fa-envelope mr-2"></i> tekniklistrik@polimdo.ac.id</li>
+        </ul>
+      </div>
+      <div>
+        <h5 class="font-semibold mb-3 text-lg">Media Sosial</h5>
+        <div class="flex space-x-4 text-xl">
+  <a href="https://www.facebook.com/polimdo.ac.id" target="_blank" rel="noopener" class="hover:text-brand-200"><i class="fab fa-facebook"></i></a>
+  <a href="https://www.instagram.com/polimdo.official/" target="_blank" rel="noopener" class="hover:text-brand-200"><i class="fab fa-instagram"></i></a>
+  <a href="https://www.youtube.com/@Polimdo_official" target="_blank" rel="noopener" class="hover:text-brand-200"><i class="fab fa-youtube"></i></a>
+</div>
+        <h5 class="font-semibold mt-6 mb-3 text-lg">Newsletter</h5>
+        <form class="flex">
+          <input type="email" placeholder="Email Anda" class="px-3 py-2 rounded-l text-gray-800 text-sm w-full focus:outline-none" />
+          <button class="bg-gold-500 text-brand-900 px-4 py-2 rounded-r hover:bg-gold-600 transition"><i class="fas fa-paper-plane"></i></button>
+        </form>
+      </div>
+    </div>
+    
+    <div class="border-t border-brand-800 mt-10 pt-6 text-center text-sm text-gray-500">
+      &copy; 2025 Program Studi D3 Teknik Listrik Politeknik Negeri Manado. Seluruh hak dilindungi.
+    </div>
+    <div class="text-center mt-4">
+  <a href="/admin/login" class="text-gray-500 text-xs hover:text-gray-300">🔐 Admin Panel</a>
+</div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+  <!-- Modal untuk pengumuman -->
+<div id="modal-overlay" class="fixed inset-0 z-50 bg-black/70 hidden flex items-center justify-center" onclick="closeModal()">
+  <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full mx-4 p-6 relative" onclick="event.stopPropagation()">
+    <button onclick="closeModal()" class="absolute top-3 right-3 text-gray-500 hover:text-gray-800 text-2xl">&times;</button>
+    <h3 id="modal-title" class="text-xl font-bold text-gray-800 mb-4"></h3>
+    <div id="modal-content" class="w-full"></div>
+  </div>
+</div>
+
+<script>
+  function openModal(type, url, title) {
+    document.getElementById('modal-title').textContent = title;
+    const content = document.getElementById('modal-content');
+    content.innerHTML = '';
+    
+    if (type === 'video') {
+      content.innerHTML = '<div class="aspect-video"><iframe src="' + url + '" frameborder="0" allowfullscreen class="w-full h-full rounded-lg"></iframe></div>';
+    } else if (type === 'gambar') {
+      content.innerHTML = '<img src="' + url + '" alt="' + title + '" class="w-full max-h-96 object-contain rounded-lg">';
+    } else if (type === 'tautan') {
+      window.open(url, '_blank');
+      closeModal();
+      return;
+    }
+    
+    document.getElementById('modal-overlay').classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+  
+  function closeModal() {
+    document.getElementById('modal-overlay').classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+  
+</script>
+<!-- Floating Action Button -->
+<div id="fab-container">
+  <button class="fab-item" onclick="window.open('https://wa.me/6281234567890', '_blank')"><i class="fab fa-whatsapp"></i><span>Chat WA</span></button>
+  <button class="fab-item" onclick="window.open('https://maps.app.goo.gl/EAdwJ8f7563tNkej9', '_blank')"><i class="fas fa-map-marker-alt"></i><span>Lokasi</span></button>
+  <button class="fab-item" onclick="window.print()"><i class="fas fa-file-pdf"></i><span>Cetak</span></button>
+  <button id="fab-main"><i class="fas fa-plus"></i></button>
+</div>
+
+<script>
+  (function() {
+    const main = document.getElementById('fab-main');
+    const items = document.querySelectorAll('.fab-item');
+    main.addEventListener('click', function() {
+      main.classList.toggle('active');
+      items.forEach(item => item.classList.toggle('show'));
+    });
+  })();
+</script>
+</body>
+</html>

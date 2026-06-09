@@ -1,0 +1,26 @@
+[
+  {
+    "semester": 1,
+    "matakuliah": ["Pendidikan Agama", "Bahasa Indonesia", "Matematika Teknik 1", "Fisika Teknik", "Pengantar Teknik Elektro", "Praktikum Dasar Elektro"]
+  },
+  {
+    "semester": 2,
+    "matakuliah": ["Matematika Teknik 2", "Rangkaian Listrik 1", "Elektronika Analog", "Dasar Pemrograman", "Bahasa Inggris", "Praktikum Elektronika"]
+  },
+  {
+    "semester": 3,
+    "matakuliah": ["Rangkaian Listrik 2", "Elektronika Digital", "Instalasi Listrik 1", "Mesin Listrik 1", "Mikrokontroler", "Praktikum Instalasi"]
+  },
+  {
+    "semester": 4,
+    "matakuliah": ["Instalasi Listrik 2", "Mesin Listrik 2", "Elektronika Daya", "Sistem Kendali", "PLC dan SCADA", "Praktikum Mesin Listrik"]
+  },
+  {
+    "semester": 5,
+    "matakuliah": ["Sistem Tenaga Listrik", "Proteksi Sistem Tenaga", "Energi Terbarukan", "Manajemen Proyek", "Kerja Praktik", "Metodologi Penelitian"]
+  },
+  {
+    "semester": 6,
+    "matakuliah": ["Tugas Akhir", "Kewirausahaan", "Etika Profesi", "Praktikum Sistem Tenaga", "Praktikum Energi Terbarukan"]
+  }
+]

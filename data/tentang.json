@@ -1,0 +1,34 @@
+{
+  "visi": "kicau",
+  "misi": [
+    "Menyelenggarakan pendidikan vokasi berbasis kompetensi dan kebutuhan industri.",
+    "Melaksanakan penelitian terapan di bidang ketenagalistrikan dan energi terbarukan.",
+    "Menyebarluaskan ilmu pengetahuan dan teknologi melalui pengabdian kepada masyarakat.",
+    "Menjalin kerjasama dengan industri, pemerintah, dan lembaga lain untuk meningkatkan mutu lulusan."
+  ],
+  "sejarah": "Program Studi D3 Teknik Listrik didirikan pada tahun 2005 berdasarkan SK Dirjen Dikti No. 1234/D/T/2005 sebagai jawaban atas kebutuhan tenaga teknisi listrik di Sulawesi Utara. Sejak saat itu, prodi terus berkembang dengan penambahan laboratorium, peningkatan kualitas dosen, dan penyesuaian kurikulum berbasis KKNI.",
+  "akreditasi": {
+    "lembaga": "BAN-PT",
+    "nilai": "B",
+    "tahun": 2022,
+    "berlaku_hingga": 2027
+  },
+  "struktur_organisasi": [
+    {
+      "jabatan": "Ketua Program Studi",
+      "nama": "Dr. Ir. Andi Pratama, M.T."
+    },
+    {
+      "jabatan": "Sekretaris Prodi",
+      "nama": "Ir. Siti Nurhaliza, M.Eng."
+    },
+    {
+      "jabatan": "Koordinator Laboratorium",
+      "nama": "Budi Santoso, S.T., M.T."
+    },
+    {
+      "jabatan": "Koordinator Kerja Praktik",
+      "nama": "Dr. Rina Amelia, S.T., M.Sc."
+    }
+  ]
+}

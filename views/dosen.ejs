@@ -1,0 +1,58 @@
+<%- include('partials/header') %>
+
+<!-- Banner -->
+<section class="bg-gradient-to-r from-brand-900 to-brand-700 text-white py-20">
+  <div class="max-w-4xl mx-auto text-center px-4">
+    <p class="text-gold-400 font-semibold tracking-wider mb-2">DOSEN & STAF PENGAJAR</p>
+    <h1 class="text-4xl md:text-5xl font-bold">Data Dosen</h1>
+    <p class="mt-4 text-gray-200">Tenaga pendidik profesional Prodi D3 Teknik Listrik Polimdo</p>
+  </div>
+</section>
+
+<!-- Pencarian -->
+<section class="py-10 bg-white">
+  <div class="max-w-md mx-auto px-4">
+    <div class="relative">
+      <input type="text" id="searchInput" placeholder="Cari nama dosen..." 
+        class="w-full px-5 py-3 pl-12 rounded-full border-2 border-gray-200 focus:border-brand-500 focus:outline-none shadow-sm text-lg" />
+      <i class="fas fa-search absolute left-5 top-1/2 -translate-y-1/2 text-gray-400 text-lg"></i>
+    </div>
+  </div>
+</section>
+
+<!-- Grid Dosen -->
+<section class="py-12 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-4">
+    <div id="dosenGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+      <% if (typeof dosen !== 'undefined' && dosen.length > 0) {
+        dosen.forEach(d => { %>
+        <div class="bg-white rounded-2xl shadow-md hover:shadow-2xl transition duration-300 p-6 flex flex-col items-center text-center dosen-card tilt-card animate-on-scroll">
+          <div class="relative mb-4">
+            <img src="<%= d.foto %>" alt="<%= d.nama %>" class="w-28 h-28 rounded-full object-cover border-4 border-brand-100 shadow-md" />
+            <div class="absolute bottom-0 right-0 bg-brand-600 text-white w-8 h-8 rounded-full flex items-center justify-center text-xs border-2 border-white">
+              <i class="fas fa-bolt"></i>
+            </div>
+          </div>
+          <h3 class="text-lg font-bold text-gray-800 dosen-name"><%= d.nama %></h3>
+          <p class="text-brand-600 text-xs font-medium mb-2">NIDN: <%= d.nidn %></p>
+          <p class="text-gray-500 text-xs mb-1"><%= d.jabatan %></p>
+          <p class="text-gray-500 text-xs mb-4"><%= d.bidang %></p>
+          <a href="/dosen/<%= d.id %>" class="mt-auto inline-flex items-center gap-1 bg-brand-50 text-brand-700 font-medium text-sm px-4 py-2 rounded-full hover:bg-brand-600 hover:text-white transition">
+            Detail <i class="fas fa-arrow-right text-xs"></i>
+          </a>
+        </div>
+        <% }); } else { %>
+        <div class="col-span-full text-center py-16">
+          <i class="fas fa-user-tie text-6xl text-gray-300 mb-4"></i>
+          <h3 class="text-xl font-bold text-gray-500">Belum ada data dosen</h3>
+        </div>
+      <% } %>
+    </div>
+    <div id="noResult" class="hidden text-center mt-8 text-gray-500 text-lg">
+      <i class="fas fa-search text-4xl mb-2"></i>
+      <p>Tidak ada dosen yang cocok dengan kata kunci tersebut.</p>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

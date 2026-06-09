@@ -1,0 +1,11 @@
+<%- include('partials/header') %>
+<section class="py-12 max-w-4xl mx-auto px-4">
+  <a href="/berita" class="text-brand-600 hover:underline mb-4 inline-block"><i class="fas fa-arrow-left mr-2"></i> Kembali</a>
+  <img src="<%= berita.gambar %>" alt="<%= berita.judul %>" class="w-full h-64 md:h-96 object-cover rounded-2xl mb-8 shadow-lg" />
+  <p class="text-gray-500 text-sm mb-2"><%= berita.tanggal %></p>
+  <h1 class="text-3xl font-bold text-gray-800 mb-4"><%= berita.judul %></h1>
+  <div class="prose max-w-none text-gray-700 leading-relaxed">
+    <%- berita.isi %>
+  </div>
+</section>
+<%- include('partials/footer') %>

@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "nama": "PT. PLN (Persero)",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Logo_PLN.svg/960px-Logo_PLN.svg.png",
+    "deskripsi": "Perusahaan Listrik Negara"
+  },
+  {
+    "id": 2,
+    "nama": "PT. Pertamina",
+    "logo": "https://p1.hiclipart.com/preview/745/129/287/graphic-background-logo-line-pertamina-text-area-png-clipart.jpg",
+    "deskripsi": "Minyak dan Gas Bumi"
+  },
+  {
+    "id": 3,
+    "nama": "PT. Trakindo Utama",
+    "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_yUxwN9SIJTwHDlctwXQONXZNcoLBJ1KT7A&s",
+    "deskripsi": "Alat Berat Caterpillar"
+  }
+]

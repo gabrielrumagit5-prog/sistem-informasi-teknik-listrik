@@ -1,0 +1,20 @@
+[
+  {
+    "nama": "Rizal Ahmad, S.T.",
+    "jabatan": "Teknisi PT. PLN",
+    "pesan": "Kuliah di Teknik Listrik Polimdo membekali saya keterampilan praktis yang langsung terpakai di lapangan. Laboratoriumnya lengkap.",
+    "foto": "https://ui-avatars.com/api/?name=Rizal+Ahmad&background=0D6EFD&color=fff&size=80"
+  },
+  {
+    "nama": "Maria Lestari, A.Md.T.",
+    "jabatan": "Supervisor PT. Trakindo",
+    "pesan": "Dosen-dosen sangat berpengalaman dan selalu membimbing. Saya bangga menjadi lulusan sini.",
+    "foto": "https://ui-avatars.com/api/?name=Maria+Lestari&background=6610F2&color=fff&size=80"
+  },
+  {
+    "nama": "Benediktus Kale, A.Md.",
+    "jabatan": "Wirausaha Instalasi Listrik",
+    "pesan": "Ilmu yang saya dapat langsung bisa saya praktikkan untuk membuka usaha sendiri. Terima kasih Prodi Teknik Listrik!",
+    "foto": "https://ui-avatars.com/api/?name=Benediktus+Kale&background=198754&color=fff&size=80"
+  }
+]

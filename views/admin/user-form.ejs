@@ -1,0 +1,36 @@
+<%- include('../partials/header') %>
+<div class="max-w-2xl mx-auto py-12 px-4">
+  <a href="/admin/users" class="text-sm text-brand-600 hover:underline mb-4 inline-block">
+    <i class="fas fa-arrow-left mr-1"></i> Kembali
+  </a>
+  <h1 class="text-3xl font-bold text-brand-800 mb-6"><%= title %></h1>
+  <form action="<%= action %>" method="POST" class="bg-white p-8 rounded-2xl shadow">
+    <div class="mb-4">
+      <label class="block text-gray-700">Username</label>
+      <input type="text" name="username" value="<%= user ? user.username : '' %>" required class="w-full border rounded-lg px-4 py-2">
+    </div>
+    <div class="mb-4">
+      <label class="block text-gray-700">Password</label>
+      <input type="password" name="password" required class="w-full border rounded-lg px-4 py-2">
+    </div>
+    <div class="mb-4">
+      <label class="block text-gray-700">Role</label>
+      <select name="role" required class="w-full border rounded-lg px-4 py-2">
+        <option value="dosen">Dosen</option>
+        <option value="superadmin">Superadmin</option>
+      </select>
+    </div>
+    <div class="mb-6" id="dosen-select">
+      <label class="block text-gray-700">Hubungkan ke Dosen</label>
+      <select name="dosen_id" class="w-full border rounded-lg px-4 py-2">
+        <option value="">-- Tidak terhubung --</option>
+        <% dosen.forEach(d => { %>
+        <option value="<%= d.id %>"><%= d.nama %></option>
+        <% }) %>
+      </select>
+    </div>
+    <button type="submit" class="bg-brand-600 text-white px-6 py-2 rounded-lg hover:bg-brand-700">Simpan</button>
+    <a href="/admin/users" class="ml-3 text-gray-600 hover:underline">Batal</a>
+  </form>
+</div>
+<%- include('../partials/footer') %>

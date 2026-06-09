@@ -1,0 +1,11 @@
+{
+  "tahun_akademik": "2025/2026",
+  "semester": "Ganjil",
+  "kegiatan": [
+    { "tanggal": "1 Agustus 2025", "kegiatan": "Awal Perkuliahan" },
+    { "tanggal": "15-20 Agustus 2025", "kegiatan": "Pengisian KRS" },
+    { "tanggal": "1-7 September 2025", "kegiatan": "UTS" },
+    { "tanggal": "15-22 November 2025", "kegiatan": "UAS" },
+    { "tanggal": "1 Desember 2025", "kegiatan": "Batas Akhir Penyerahan Nilai" }
+  ]
+}

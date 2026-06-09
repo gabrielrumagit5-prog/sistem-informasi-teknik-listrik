@@ -1,0 +1,22 @@
+[
+  {
+    "nama": "Laboratorium Instalasi Listrik",
+    "deskripsi": "Dilengkapi panel instalasi rumah tangga dan industri, alat ukur, dan perangkat K3.",
+    "gambar": "/images/uploads/gambar_file-1780604726163-494419771.jpeg"
+  },
+  {
+    "nama": "Laboratorium Elektronika Daya",
+    "deskripsi": "Berisi modul konverter AC-DC, inverter, motor listrik, dan sistem kendali.",
+    "gambar": "https://images.unsplash.com/photo-1563770660941-10a73a68f6d6?w=500"
+  },
+  {
+    "nama": "Bengkel Mekatronika",
+    "deskripsi": "Untuk praktik perakitan dan pemrograman PLC, pneumatik, dan hidrolik.",
+    "gambar": "https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?w=500"
+  },
+  {
+    "nama": "Laboratorium Energi Terbarukan",
+    "deskripsi": "Dilengkapi panel surya, turbin angin skala kecil, dan simulator sistem hibrida.",
+    "gambar": "https://images.unsplash.com/photo-1509391366360-2e959784a276?w=500"
+  }
+]

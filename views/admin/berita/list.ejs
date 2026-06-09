@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %> | Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body class="bg-gray-100">
+  <div class="flex min-h-screen">
+    <%- include('../sidebar') %>
+    <main class="flex-grow p-8">
+      <div class="flex justify-between items-center mb-6">
+        <h1 class="text-3xl font-bold">Manajemen Berita</h1>
+        <a href="/admin/berita/tambah" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"><i class="fas fa-plus mr-2"></i>Tambah</a>
+      </div>
+      <div class="bg-white rounded-lg shadow overflow-hidden">
+        <table class="w-full">
+          <thead class="bg-gray-50">
+            <tr><th class="px-6 py-3 text-left">Judul</th><th class="px-6 py-3 text-left">Tanggal</th><th class="px-6 py-3">Aksi</th></tr>
+          </thead>
+          <tbody>
+            <% berita.forEach(b => { %>
+            <tr class="border-t hover:bg-gray-50">
+              <td class="px-6 py-4"><%= b.judul %></td>
+              <td class="px-6 py-4"><%= b.tanggal %></td>
+              <td class="px-6 py-4 text-center">
+                <a href="/admin/berita/edit/<%= b.id %>" class="text-blue-600 hover:underline mr-3"><i class="fas fa-edit"></i></a>
+                <a href="/admin/berita/hapus/<%= b.id %>" class="text-red-600 hover:underline" onclick="return confirm('Yakin?')"><i class="fas fa-trash"></i></a>
+              </td>
+            </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
